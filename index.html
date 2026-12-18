@@ -149,10 +149,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .parts button,.tg{min-height:38px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--mu);font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .parts button[aria-pressed=true],.tg[aria-pressed=true]{background:var(--pn2);color:var(--ink);font-weight:700}
 .parts button[aria-pressed=false]{text-decoration:line-through}
-.parts i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.parts i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 .tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .r2 .sp{flex:1}
-@media(max-width:600px){.r3{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.r3::-webkit-scrollbar{display:none}.r3>*{flex:none}.r3 .sp{display:none}.r3 .tg,.parts button{white-space:nowrap}.parts{flex-wrap:nowrap}}
+@media(max-width:600px){.r3{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.r3 .sp{display:none}.r3 .parts{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.r3 .parts button{justify-content:flex-start;background:rgba(255,255,255,.04);min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r3 .parts button[aria-pressed=true]{background:var(--pn2)}.r3>.tg{grid-column:span 2;justify-content:center;padding:0 6px;min-height:42px;background:rgba(255,255,255,.04);font-size:13px;white-space:nowrap}.r3>.tg[aria-pressed=true]{background:var(--pn2)}.r3>.tg svg{flex:none}}
 
 .score{margin-top:16px}
 .score h2{margin:0;font-size:16px}
@@ -203,7 +203,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <header class="head">
    <div>
     <h1>밴드 합주</h1>
-    <p>캐릭터가 만든 노래를 록·어쿠스틱·재즈·시티팝·현악·발라드·8비트 밴드가 합주해요. <span style="opacity:.7;white-space:nowrap">· 버전 12.18-1</span></p>
+    <p>캐릭터가 만든 노래를 15가지 편성의 밴드가 합주해요. <span style="opacity:.7;white-space:nowrap">· 버전 12.18-4</span></p>
    </div>
    <div class="tools">
     <div class="band" id="band" hidden><span>예시 곡이에요</span><button type="button" class="btn sm main" id="btn-mine">내 곡 보기</button></div>
@@ -350,11 +350,43 @@ const STY = {
     ooc: '밴드 발라드로: 인트로·1절은 피아노만으로 잔잔하게, 후렴에서 드럼과 현악이 들어와 벅차게. 빠르기 64~84.' },
   chip: { name: '8비트', sub: '네모파 · 세모파 · 노이즈', bg: '#06140b', bg2: '#0c2c17', ac: [110, 224, 122], rev: .05,
     lab: ['네모파 선율', '아르페지오', '세모파 베이스', '노이즈 드럼'], ins: ['sq', 'sqa', 'tri', 'dr'], col: [[110, 224, 122], [255, 220, 90], [90, 200, 255], [240, 240, 240]],
-    ooc: '8비트 게임 음악으로: 네모파 선율과 빠른 아르페지오, 경쾌하고 또렷하게. 빠르기 130~170.' }
+    ooc: '8비트 게임 음악으로: 네모파 선율과 빠른 아르페지오, 경쾌하고 또렷하게. 빠르기 130~170.' },
+  bossa: { name: '보사노바', sub: '플루트 · 나일론 기타 · 콘트라베이스', bg: '#071511', bg2: '#0e2e26', ac: [64, 214, 170], rev: .18,
+    lab: ['플루트', '나일론 기타', '콘트라베이스', '셰이커 · 림'], ins: ['flt', 'ng', 'ub', 'dr'], col: [[204, 246, 232], [64, 214, 170], [240, 200, 120], [222, 222, 204]],
+    ooc: '보사노바로: 나일론 기타의 엇박 반주와 콘트라베이스 위에서 플루트가 나른하게 노래한다. maj7·m7·9 코드, 선율은 당김음을 많이. 빠르기 110~140.' },
+  lofi: { name: '로파이', sub: '로즈 피아노 · 서브 베이스 · 붐뱁 드럼', bg: '#14111a', bg2: '#2b2334', ac: [255, 168, 138], rev: .2, swing: 1,
+    lab: ['로즈 선율', '로즈 코드', '서브 베이스', '붐뱁 드럼'], ins: ['ep2', 'ep2', 'sub', 'dr'], col: [[255, 192, 164], [200, 172, 232], [140, 192, 212], [232, 216, 200]],
+    ooc: '로파이 힙합 비트로: 로즈 피아노 코드와 낮은 서브 베이스, 느슨하게 밀리는 붐뱁 드럼. m7·maj7·9 코드를 되풀이하고 그 위에 짧고 나른한 선율. 빠르기 72~90.' },
+  edm: { name: 'EDM', sub: '슈퍼소 리드 · 신스 베이스 · 4비트 킥', bg: '#05060f', bg2: '#101a42', ac: [0, 229, 255], rev: .14,
+    lab: ['슈퍼소 리드', '신스 코드', '신스 베이스', 'EDM 드럼'], ins: ['saw', 'saw2', 'sb', 'dr'], col: [[0, 229, 255], [255, 70, 200], [255, 230, 80], [230, 232, 255]],
+    ooc: 'EDM으로: 인트로·1절에서 쌓아 올리고 후렴(드롭)에서 터진다. 슈퍼소 리드, 신스 베이스, 쿵쿵 4비트 킥. 짧고 귀에 박히는 훅을 되풀이. 빠르기 120~130.' },
+  orchestra: { name: '오케스트라', sub: '금관 · 현악 합주 · 팀파니', bg: '#0e0b07', bg2: '#2d2112', ac: [214, 160, 110], rev: .34,
+    lab: ['호른 · 트럼펫', '현악 합주', '첼로 · 콘트라베이스', '팀파니 · 심벌'], ins: ['brass', 'str', 'vc', 'dr'], col: [[255, 206, 120], [232, 164, 124], [184, 134, 112], [232, 222, 204]],
+    ooc: '영화음악 같은 오케스트라로: 호른·트럼펫이 선율을, 현악 합주가 화음을, 팀파니가 무게를 싣는다. 잔잔하게 시작해 후렴에서 웅장한 절정. 빠르기 70~110.' },
+  gugak: { name: '국악 퓨전', sub: '대금 · 가야금 · 거문고 · 장구', bg: '#0d0a12', bg2: '#2b1425', ac: [235, 84, 96], rev: .22, swing: 1,
+    lab: ['대금', '가야금', '거문고', '장구'], ins: ['dg', 'gy', 'gm', 'dr'], col: [[246, 236, 212], [235, 84, 96], [92, 172, 160], [240, 200, 92]],
+    ooc: '국악 퓨전으로: 대금이 선율을, 가야금이 반주를, 거문고가 낮은 소리를, 장구가 장단을 맡는다. 선율은 도·레·미·솔·라 중심의 5음 음계로, 꺾고 떠는 느낌을 살려서. 빠르기 80~120.' },
+  gospel: { name: '가스펠', sub: '오르간 · 피아노 · 베이스 · 드럼', bg: '#110b06', bg2: '#30200e', ac: [240, 170, 40], rev: .24, swing: 1,
+    lab: ['피아노 선율', '오르간', '베이스', '드럼 · 탬버린'], ins: ['piano', 'organ', 'bass', 'dr'], col: [[250, 240, 222], [240, 170, 40], [150, 200, 232], [232, 212, 192]],
+    ooc: '가스펠로: 오르간과 피아노, 베이스·드럼이 셔플 리듬으로 흥겹게. 후렴은 다 같이 따라 부르듯 크고 벅차게. 빠르기 76~110.' },
+  kpop: { name: 'K-팝 아이돌', sub: '보컬 신스 · 신스 플럭 · 808 · 댄스 드럼', bg: '#0b0a14', bg2: '#201a3e', ac: [200, 240, 70], rev: .14,
+    lab: ['보컬 신스', '신스 플럭', '808 베이스', '댄스 드럼'], ins: ['kl', 'kp', 'b808', 'dr'], col: [[232, 250, 150], [255, 110, 190], [120, 200, 255], [236, 232, 250]],
+    ooc: 'K-팝 아이돌 댄스곡으로: 신스와 808 베이스, 댄스 드럼 위에 중독성 있는 후렴 훅. 1절은 16분·당김음으로 리드미컬하게, 후렴은 짧은 구절을 되풀이해 다 같이 따라 부르기 좋게. 빠르기 100~128.' },
+  musical: { name: '뮤지컬', sub: '바이올린 · 피아노 · 금관 · 드럼', bg: '#120708', bg2: '#3a0d16', ac: [255, 215, 140], rev: .26,
+    lab: ['바이올린 선율', '피아노 · 금관', '콘트라베이스', '드럼'], ins: ['vn', 'piano', 'ub', 'dr'], col: [[255, 228, 176], [240, 110, 120], [200, 152, 140], [236, 226, 214]],
+    ooc: '뮤지컬 넘버로: 피아노 반주와 현악·금관·드럼이 무대를 받친다. 1절은 대사하듯 이야기를 풀어 가고, 후렴에서 감정을 터뜨리며 길게 뻗는 고음으로. 빠르기 80~140.' }
 };
 const SKEYS = Object.keys(STY);
 function styleOf(t) {
   t = String(t || '');
+  if (/케이\s*팝|k-?pop|아이돌|걸그룹|보이그룹|댄스곡/i.test(t)) return 'kpop';
+  if (/뮤지컬|musical|브로드웨이|웨스트엔드/i.test(t)) return 'musical';
+  if (/보사|bossa|삼바|라틴/i.test(t)) return 'bossa';
+  if (/로파이|lo-?fi|힙합|붐뱁/i.test(t)) return 'lofi';
+  if (/edm|일렉트로닉|하우스|트랜스|클럽|퓨처/i.test(t)) return 'edm';
+  if (/오케스트라|영화\s*음악|\bOST\b|교향|심포니|orchestra/.test(t)) return 'orchestra';
+  if (/국악|가야금|대금|장구|거문고|판소리|한국\s*전통/.test(t)) return 'gugak';
+  if (/가스펠|gospel|찬양|성가|오르간/i.test(t)) return 'gospel';
   if (/8\s*비트|칩튠|chip|게임|레트로|8-?bit/i.test(t)) return 'chip';
   if (/현악|사중주|콰르텟|quartet|스트링\s*콰|string|실내악|클래식/i.test(t)) return 'strings';
   if (/재즈|jazz|스윙|swing|보사/i.test(t)) return 'jazz';
@@ -911,6 +943,210 @@ const ARR = {
     }
   }
 };
+function hitsIn(x, sg, hits, fn) {
+  let any = false;
+  hits.forEach(([q, d, o]) => { const b = x.bs + q; if (b >= sg.b0 - 1e-6 && b < sg.b1 - 1e-6) { any = true; fn(b, d, o); } });
+  if (!any && hits.length) fn(sg.b0, hits[0][1], hits[0][2]);
+}
+const is44 = x => x.L === 4 && !x.comp;
+Object.assign(ARR, {
+  bossa: {
+    chd(x, sg) {
+      const v = voicing(sg.ch, 1, 4);
+      if (x.end || x.I === 0) { v.forEach((m, i) => x.add('chd', sg.b0 + i * x.strum, sg.b1 - sg.b0, m, x.end ? .55 : .42)); return; }
+      const hits = is44(x) ? (x.bi % 2 ? [[.5, .45], [2, .45], [3.5, .45]] : [[0, .45], [1.5, .45], [3, .45]]) : Array.from({ length: Math.round(x.L / x.pulse) }, (_, i) => [i * x.pulse + (i % 2 ? x.pulse / 2 : 0), .4]);
+      hitsIn(x, sg, hits, (b, d) => v.forEach((m, i) => x.add('chd', b + i * x.strum * .6, d, m, .44)));
+    },
+    bas(x, sg) {
+      const r = rootIn(sg.ch.b, -27), f5 = r + 7 <= -10 ? r + 7 : r - 5;
+      if (x.end || x.I === 0) return x.add('bas', sg.b0, sg.b1 - sg.b0, r, .65);
+      if (is44(x)) hitsIn(x, sg, [[0, 1.4, r], [1.5, .45, f5], [2, 1.4, r], [3.5, .45, f5]], (b, d, m) => x.add('bas', b, d, m, m === r ? .75 : .6));
+      else x.steps(sg, x.pulse, (b, i) => x.add('bas', b, x.pulse * .9, i % 2 ? f5 : r, .7));
+    },
+    drm(x) {
+      if (x.end) { x.hit('rim', 0, .6); x.hit('k', 0, .4); return; }
+      x.grid(.25, b => x.hit('sh', b, (b % 1 ? .42 : .7) * (x.I === 0 ? .6 : 1)));
+      if (x.I === 0) return;
+      (is44(x) ? (x.bi % 2 ? [1, 2.5] : [0, 1.5, 3]) : [0, x.pulse * 1.5]).forEach(b => x.hit('rim', b, .55));
+      (is44(x) ? [0, 1.5, 2, 3.5] : [0]).forEach(b => x.hit('k', b, .32));
+      if (x.fill) { x.hit('rim', x.L - .5, .6); x.hit('rim', x.L - .25, .7); }
+    }
+  },
+  lofi: {
+    chd(x, sg) {
+      const v = voicing(sg.ch, 0, 4);
+      v.forEach((m, i) => x.add('chd', sg.b0 + i * .04, sg.b1 - sg.b0 - i * .04, m, x.end ? .5 : x.I === 0 ? .36 : .44));
+    },
+    bas(x, sg) {
+      const r = rootIn(sg.ch.b, -27);
+      if (x.end || x.I === 0) return x.add('bas', sg.b0, sg.b1 - sg.b0, r, .6);
+      if (is44(x)) hitsIn(x, sg, [[0, 1.4], [2.5, 1.3]], (b, d) => x.add('bas', b, d, r, .75));
+      else x.steps(sg, x.pulse * 2, b => x.add('bas', b, x.pulse * 1.8, r, .72));
+    },
+    drm(x) {
+      if (x.end) { x.hit('lk', 0, .8); return; }
+      x.grid(x.I === 2 ? .25 : .5, b => x.hit('lh', b, (b % 1 ? .3 : .45) * (b % .5 ? .7 : 1)));
+      if (x.I === 0) return;
+      if (is44(x)) { [[0, .9], [1.75, .45], [2.5, .8]].forEach(([b, w]) => x.hit('lk', b, w)); [1, 3].forEach(b => x.hit('ls', b, .75)); }
+      else { const bb = backbeat(x.L, x.pulse, x.comp); bb.k.forEach(b => x.hit('lk', b, .85)); bb.s.forEach(b => x.hit('ls', b, .7)); }
+    }
+  },
+  edm: {
+    chd(x, sg) {
+      const v = voicing(sg.ch, 0, 4);
+      if (x.end || x.I === 0) { v.forEach(m => x.add('chd', sg.b0, sg.b1 - sg.b0, m, x.end ? .6 : .5, 'pad')); return; }
+      if (x.I === 2) v.forEach(m => x.add('chd', sg.b0, sg.b1 - sg.b0, m - 12, .3, 'pad'));
+      x.steps(sg, x.pulse, b => v.forEach(m => x.add('chd', b + x.pulse / 2, .35, m, x.I === 2 ? .55 : .42)));
+    },
+    bas(x, sg) {
+      const r = rootIn(sg.ch.b, -27);
+      if (x.end) return x.add('bas', sg.b0, sg.b1 - sg.b0, r, .8);
+      if (x.I === 0) return x.add('bas', sg.b0, sg.b1 - sg.b0, r, .35, 'sub');
+      x.steps(sg, x.pulse, b => x.add('bas', b + x.pulse / 2, .4, r, .8));
+    },
+    drm(x) {
+      if (x.end) { x.hit('c', 0, .7); x.hit('ek', 0, 1); return; }
+      if (x.I === 0) {
+        x.grid(.5, b => x.hit('h', b, .3));
+        if (x.fill) x.grid(.25, b => x.hit('ss', b, .25 + .65 * b / x.L));
+        return;
+      }
+      if (x.crash) x.hit('c', 0, .6);
+      const bb = backbeat(x.L, x.pulse, x.comp), lim = x.fill ? x.L - 1 : x.L;
+      x.grid(x.pulse, b => { x.hit('ek', b, .95); x.hit('o', b + x.pulse / 2, .35); });
+      if (x.I === 2) x.grid(.25, b => { if (b % .5) x.hit('h', b, .2); });
+      bb.s.forEach(b => { if (b < lim) x.hit('cl', b, .7); });
+      if (x.fill) [0, .25, .5, .75].forEach((q, i) => x.hit('ss', x.L - 1 + q, .55 + i * .12));
+    }
+  },
+  orchestra: {
+    chd(x, sg) {
+      const v = voicing(sg.ch, -3, 4), w = x.end ? .7 : [.45, .55, .7][x.I];
+      v.forEach(m => x.add('chd', sg.b0, sg.b1 - sg.b0, m, w));
+      if (x.I === 2 || x.end) v.slice(-2).forEach(m => x.add('chd', sg.b0, sg.b1 - sg.b0, m + 12, .4));
+    },
+    bas(x, sg) {
+      const r = rootIn(sg.ch.b, -24);
+      x.add('bas', sg.b0, sg.b1 - sg.b0, r, x.I === 0 ? .5 : .62);
+      if (x.I === 2 || x.end) x.add('bas', sg.b0, sg.b1 - sg.b0, r - 12, .5);
+    },
+    drm(x) {
+      if (x.end) { x.hit('tp', 0, .95); x.hit('c', 0, .7); return; }
+      if (x.I === 1) x.hit('tp', 0, .55);
+      if (x.I === 2) { x.hit('tp', 0, .85); if (x.L >= 2) x.hit('tp', x.L / 2, .65); if (x.crash) x.hit('c', 0, .65); }
+      if (x.fill) [0, .25, .5, .75].forEach((q, i) => x.hit('tp', x.L - 1 + q, .4 + i * .15));
+    }
+  },
+  gugak: {
+    chd(x, sg) {
+      const lo = rootIn(sg.ch.r, -3), T = []; for (let m = lo; m <= lo + 19 && T.length < 5; m++) if (sg.ch.pcs.includes(pcOf(m))) T.push(m);
+      if (x.end || x.I === 0) { T.slice(0, 4).forEach((m, i) => x.add('chd', sg.b0 + i * .08, sg.b1 - sg.b0 - i * .08, m, x.end ? .6 : .45)); return; }
+      const seq = [0, 2, 1, 3, 2, 1, 4, 2].map(i => T[Math.min(i, T.length - 1)]);
+      x.steps(sg, .5, (b, i) => x.add('chd', b, .6, seq[i % seq.length], x.I === 2 ? .55 : .45));
+    },
+    bas(x, sg) {
+      const r = rootIn(sg.ch.b, -24), f5 = r + 7 <= -8 ? r + 7 : r - 5;
+      if (x.end || x.I === 0) return x.add('bas', sg.b0, sg.b1 - sg.b0, r, .6);
+      x.steps(sg, x.pulse, (b, i) => x.add('bas', b, x.pulse * .9, i % 2 ? f5 : r, i % 2 ? .55 : .7));
+    },
+    drm(x) {
+      if (x.end) { x.hit('jd', 0, .9); return; }
+      if (x.I === 0) { x.hit('jd', 0, .7); if (x.L >= 2) x.hit('jt', x.L / 2, .5); if (x.fill) [0, .25, .5, .75].forEach((q, i) => x.hit('jt', x.L - 1 + q, .45 + i * .1)); return; }
+      const lim = x.fill ? x.L - 1 : x.L;
+      const P = is44(x) ? [['jd', 0, .9], ['jt', 1, .6], ['jk', 1.5, .6], ['jt', 2, .7], ['jt', 2.75, .45], ['jt', 3, .6], ['jk', 3.5, .6]]
+        : [['jd', 0, .9]].concat(Array.from({ length: Math.round(x.L / x.pulse) * 2 - 1 }, (_, i) => [(i + 1) % 2 ? 'jk' : 'jt', (i + 1) * x.pulse / 2, .55]));
+      P.forEach(([k, b, w]) => { if (b < lim || b === 0) x.hit(k, b, w * (x.I === 2 ? 1.1 : 1)); });
+      if (x.I === 2 && is44(x)) x.hit('jk', .5, .45);
+      if (x.fill) { [0, .25, .5].forEach((q, i) => x.hit('jt', x.L - 1 + q, .5 + i * .12)); x.hit('jd', x.L - .25, .85); }
+    }
+  },
+  gospel: {
+    chd(x, sg) {
+      voicing(sg.ch, 0, 4).forEach(m => x.add('chd', sg.b0, sg.b1 - sg.b0, m, x.end ? .6 : [.4, .5, .62][x.I]));
+      if (x.I === 2 && !x.end) voicing(sg.ch, 12, 3).forEach(m => x.steps(sg, x.pulse, b => x.add('chd', b + x.pulse / 2, .3, m, .32, 'piano')));
+    },
+    bas(x, sg) {
+      const r = rootIn(sg.ch.b, -27);
+      if (x.end || x.I === 0) return x.add('bas', sg.b0, sg.b1 - sg.b0, r, .6);
+      if (x.I === 1) return x.steps(sg, x.pulse, (b, i) => x.add('bas', b, x.pulse * .9, i % 2 ? rootIn(sg.ch.pcs[2], r) : r, .7));
+      x.steps(sg, .5, (b, i) => x.add('bas', b, .45, i % 2 ? r + 12 : r, .75));
+    },
+    drm(x) {
+      if (x.end) { x.hit('c', 0, .6); x.hit('k', 0, .8); return; }
+      if (x.I === 0) { if (x.fill) x.fillIn(); return; }
+      const bb = backbeat(x.L, x.pulse, x.comp), lim = x.fill ? x.L - 1 : x.L;
+      if (x.crash && x.I === 2) x.hit('c', 0, .6);
+      x.grid(.5, b => { if (b < lim && !(x.crash && x.I === 2 && b === 0)) x.hit('h', b, b % 1 ? .25 : .38); });
+      bb.k.forEach(b => x.hit('k', b, .85));
+      if (is44(x)) x.hit('k', 2.5, .55);
+      bb.s.forEach(b => { if (b < lim) { x.hit('s', b, .75); if (x.I === 2) x.hit('tb', b, .5); } });
+      if (x.fill) x.fillIn();
+    }
+  }
+});
+ARR.kpop = {
+  chd(x, sg) {
+    const v = voicing(sg.ch, 2, 4);
+    if (x.end || x.I === 0) { v.forEach(m => x.add('chd', sg.b0, sg.b1 - sg.b0, m, x.end ? .6 : .45, 'pad')); return; }
+    if (x.I === 2) voicing(sg.ch, -2, 3).forEach(m => x.add('chd', sg.b0, sg.b1 - sg.b0, m, .3, 'pad'));
+    const hits = is44(x) ? [[0, .25], [.75, .25], [1.5, .25], [2, .25], [2.75, .25], [3.5, .25]] : Array.from({ length: Math.round(x.L / .5) }, (_, i) => [i * .5, .25]);
+    hitsIn(x, sg, hits, (b, d) => v.forEach(m => x.add('chd', b, d, m, x.I === 2 ? .55 : .45)));
+  },
+  bas(x, sg) {
+    const r = rootIn(sg.ch.b, -27);
+    if (x.end || x.I === 0) return x.add('bas', sg.b0, sg.b1 - sg.b0, r, x.end ? .8 : .35);
+    if (is44(x)) hitsIn(x, sg, [[0, 1.4], [1.75, .5], [2.5, 1.2]], (b, d) => x.add('bas', b, d, r, .85));
+    else x.steps(sg, x.pulse, b => x.add('bas', b, x.pulse * .9, r, .8));
+  },
+  drm(x) {
+    if (x.end) { x.hit('c', 0, .6); x.hit('ek', 0, 1); return; }
+    const bb = backbeat(x.L, x.pulse, x.comp), lim = x.fill ? x.L - 1 : x.L;
+    if (x.I === 0) {
+      x.grid(.5, b => x.hit('h', b, .28));
+      bb.s.forEach(b => x.hit('sn', b, .7));
+      if (x.fill) x.grid(.25, b => x.hit('ss', b, .25 + .65 * b / x.L));
+      return;
+    }
+    if (x.crash && x.I === 2) x.hit('c', 0, .6);
+    if (x.I === 2) x.grid(x.pulse, b => { x.hit('ek', b, .95); x.hit('o', b + x.pulse / 2, .32); });
+    else { (is44(x) ? [0, 1.5, 2.5] : bb.k).forEach(b => x.hit('ek', b, .9)); x.grid(.25, b => { if (b < lim) x.hit('h', b, b % .5 ? .2 : .36); }); if (x.bi % 2 && is44(x) && !x.fill) [3.125, 3.375, 3.625, 3.875].forEach(b => x.hit('h', b, .22)); }
+    bb.s.forEach(b => { if (b < lim) { x.hit('cl', b, .7); x.hit('s', b, .5); } });
+    if (x.fill) [0, .25, .5, .75].forEach((q, i) => x.hit('ss', x.L - 1 + q, .55 + i * .12));
+  }
+};
+ARR.musical = {
+  chd(x, sg) {
+    const v = voicing(sg.ch, 2, 3);
+    if (x.end) { v.forEach(m => { x.add('chd', sg.b0, sg.b1 - sg.b0, m, .6); x.add('chd', sg.b0, sg.b1 - sg.b0, m - 12, .5, 'brass'); x.add('chd', sg.b0, sg.b1 - sg.b0, m, .45, 'str'); }); return; }
+    if (x.I === 0) {
+      const r = rootIn(sg.ch.b, -12), T = [r]; for (let m = r + 1; m <= r + 19 && T.length < 4; m++) if (sg.ch.pcs.includes(pcOf(m))) T.push(m);
+      x.steps(sg, x.pulse, (b, i) => x.add('chd', b, Math.max(x.pulse, sg.b1 - b - .05), T[i % T.length], i === 0 ? .55 : .42));
+      return;
+    }
+    x.steps(sg, x.pulse, (b, i) => v.forEach(m => x.add('chd', b, x.pulse * .6, m, i === 0 ? .5 : .42)));
+    if (x.I === 2) {
+      v.forEach(m => x.add('chd', sg.b0, sg.b1 - sg.b0, m, .45, 'str'));
+      hitsIn(x, sg, is44(x) ? [[0, .45], [1.5, .45]] : [[0, .45]], (b, d) => v.forEach(m => x.add('chd', b, d, m - 12, .55, 'brass')));
+    }
+  },
+  bas(x, sg) {
+    const r = rootIn(sg.ch.b, -27), f5 = r + 7 <= -10 ? r + 7 : r - 5;
+    if (x.end || x.I === 0) return x.add('bas', sg.b0, sg.b1 - sg.b0, r, .6);
+    if (x.I === 1) return x.steps(sg, x.pulse * 2, (b, i) => x.add('bas', b, x.pulse * 1.2, i % 2 ? f5 : r, .72));
+    x.steps(sg, x.pulse, (b, i) => x.add('bas', b, x.pulse * .85, i % 2 ? f5 : r, i % 2 ? .62 : .75));
+  },
+  drm(x) {
+    if (x.end) { x.hit('c', 0, .7); x.hit('k', 0, .8); return; }
+    if (x.I === 0) { if (x.fill) [0, .25, .5, .75].forEach((q, i) => x.hit('bs', x.L - 1 + q, .35 + i * .1)); return; }
+    const bb = backbeat(x.L, x.pulse, x.comp), lim = x.fill ? x.L - 1 : x.L;
+    if (x.I === 1) { x.hit('k', 0, .45); bb.s.forEach(b => x.hit('bs', b, .45)); x.grid(x.pulse, b => x.hit('hp', b, .3)); return; }
+    if (x.crash) x.hit('c', 0, .65);
+    x.grid(.5, b => { if (b < lim) x.hit('r', b, b % 1 ? .3 : .45); });
+    bb.k.forEach(b => x.hit('k', b, .85));
+    bb.s.forEach(b => { if (b < lim) x.hit('s', b, .72); });
+    if (x.fill) x.fillIn();
+  }
+};
 const swing = b => { const f = Math.floor(b + 1e-9), x = b - f; return f + (x < .5 ? x * 4 / 3 : 2 / 3 + (x - .5) * 2 / 3); };
 function genEvents() {
   const s = song, key = styleNow(), st = STY[key], A = ARR[key], ev = [], segs = [], pulse = s.comp ? 1.5 : 1, lv = dynLevels(s), nb = s.bars.length;
@@ -1018,20 +1254,43 @@ const SYN = {
   pad: { o: [['sawtooth', 1, .5, -8], ['sawtooth', 1, .5, 8]], lp: 1500, a: .45, dec: 1, sus: .9, rel: .7, vol: .045 },
   sq: { o: [['square', 1, .5, 0]], lp: 7000, a: .002, dec: .25, sus: .65, rel: .03, vol: .07, vib: [6, 10, .3] },
   sqa: { o: [['square', 1, .5, 0]], lp: 5000, a: .002, dec: .15, sus: .5, rel: .02, vol: .03 },
-  tri: { o: [['triangle', 1, 1, 0]], lp: 8000, a: .002, dec: .3, sus: .9, rel: .03, vol: .3 }
+  tri: { o: [['triangle', 1, 1, 0]], lp: 8000, a: .002, dec: .3, sus: .9, rel: .03, vol: .3 },
+  flt: { o: [['sine', 1, .8, 0], ['triangle', 1, .12, 0], ['sine', 2, .06, 0]], br: .22, lp: 5000, a: .06, dec: 1, sus: .85, rel: .15, vib: [5, 15, .25], vol: .24, oct: 12 },
+  ng: { o: [['triangle', 1, .7, 0], ['sine', 2, .15, 0], ['sawtooth', 1, .1, 0]], lpe: [3000, 700, .5], a: .003, dec: .5, sus: .2, rel: .3, vol: .15 },
+  ep2: { o: [['sine', 1, .9, 0], ['sine', 4, .02, 0]], fm: [1, 1.8, .25, .8], lp: 2200, a: .004, dec: 1.1, sus: .35, rel: .35, vib: [4.5, 9, .1], vol: .15 },
+  sub: { o: [['sine', 1, 1, 0], ['triangle', 1, .15, 0]], lp: 420, a: .01, dec: .5, sus: .8, rel: .1, vol: .5 },
+  saw: { o: [['sawtooth', 1, .3, -14], ['sawtooth', 1, .3, -5], ['sawtooth', 1, .3, 5], ['sawtooth', 1, .3, 14]], lp: 4500, q: 1, a: .005, dec: .4, sus: .7, rel: .15, vol: .08 },
+  saw2: { o: [['sawtooth', 1, .3, -12], ['sawtooth', 1, .3, 0], ['sawtooth', 1, .3, 12]], lp: 3000, a: .003, dec: .15, sus: .3, rel: .08, vol: .05 },
+  sb: { o: [['sawtooth', 1, .5, 0], ['square', .5, .5, 0]], lpe: [2200, 300, .18], q: 5, a: .003, dec: .2, sus: .5, rel: .05, vol: .26 },
+  brass: { o: [['sawtooth', 1, .6, -3], ['sawtooth', 1, .4, 4]], lpe: [700, 2600, .12], q: 1.5, a: .04, dec: .8, sus: .85, rel: .18, vib: [5, 10, .3], vol: .13 },
+  str: { o: [['sawtooth', 1, .35, -9], ['sawtooth', 1, .35, 0], ['sawtooth', 1, .35, 9]], lp: 2200, a: .25, dec: 1, sus: .9, rel: .5, vib: [5.5, 10, .3], vol: .05 },
+  dg: { o: [['sine', 1, .8, 0], ['triangle', 1, .15, 0], ['sine', 2, .08, 0]], br: .45, lp: 3600, a: .07, dec: 1, sus: .85, rel: .18, vib: [4.5, 34, .35], vol: .24, oct: 12 },
+  gy: { o: [['triangle', 1, .6, 0], ['sawtooth', 1, .25, 0], ['sine', 2, .2, 0]], lpe: [4500, 900, .3], a: .002, dec: .45, sus: .12, rel: .35, vib: [6, 25, .25], vol: .14 },
+  gm: { o: [['sawtooth', 1, .45, 0], ['triangle', 1, .6, 0]], lpe: [1800, 350, .3], q: 2, a: .003, dec: .5, sus: .15, rel: .25, vol: .3 },
+  kl: { o: [['square', 1, .4, -6], ['sawtooth', 1, .4, 6], ['sine', 2, .1, 0]], lp: 3600, q: 1.5, a: .01, dec: .4, sus: .75, rel: .12, vib: [5.8, 14, .2], vol: .1 },
+  kp: { o: [['sawtooth', 1, .4, -8], ['sawtooth', 1, .4, 8]], lpe: [5000, 600, .2], q: 2, a: .002, dec: .2, sus: .15, rel: .12, vol: .075 },
+  b808: { o: [['sine', 1, 1, 0], ['triangle', 1, .12, 0]], sh: 2.5, lp: 900, a: .004, dec: 1.4, sus: .5, rel: .15, vol: .5 },
+  organ: { o: [['sine', 1, .6, 0], ['sine', 2, .4, 0], ['sine', 3, .25, 0], ['sine', 4, .15, 0], ['sine', .5, .3, 0]], lp: 6000, a: .01, dec: 1, sus: 1, rel: .08, vib: [6.5, 9, 0], vol: .07 }
 };
 function synth(ctx, dest, o, m, t, off, vel) {
   const f = mtof(m + (o.oct || 0)), g = ctx.createGain(), lp = ctx.createBiquadFilter(), mix = ctx.createGain();
   lp.type = 'lowpass'; lp.Q.value = o.q || .5;
-  if (o.lpe) { lp.frequency.setValueAtTime(o.lpe[0] * (.6 + vel * .5), t); lp.frequency.exponentialRampToValueAtTime(o.lpe[1], t + o.lpe[2]); } else lp.frequency.value = o.lp;
+  if (o.lpe) { lp.frequency.setValueAtTime(o.lpe[0] * (.6 + vel * .5), t); lp.frequency.exponentialRampToValueAtTime(o.lpe[1], t + o.lpe[2]); } else if (o.lp) lp.frequency.value = o.lp;
   let pre = mix;
   if (o.sh) { const ws = ctx.createWaveShaper(); ws.curve = curve(o.sh); mix.connect(ws); pre = ws; }
-  pre.connect(lp); lp.connect(g); g.connect(dest);
+  if (o.fmt) o.fmt.forEach(([fr, q, a]) => { const bp = ctx.createBiquadFilter(), fg = ctx.createGain(); bp.type = 'bandpass'; bp.frequency.value = fr; bp.Q.value = q; fg.gain.value = a * 2.4; pre.connect(bp); bp.connect(fg); fg.connect(g); });
+  else { pre.connect(lp); lp.connect(g); }
+  g.connect(dest);
   const os = o.o.map(([ty, r, a, dt]) => { const x = ctx.createOscillator(), ga = ctx.createGain(); x.type = ty; x.frequency.value = f * r; x.detune.value = dt; ga.gain.value = a; x.connect(ga); ga.connect(mix); return x; });
   if (o.vib) {
     const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = o.vib[0];
     lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(o.vib[1], t + o.vib[2] + .15);
     l.connect(lg); os.forEach(x => lg.connect(x.detune)); os.push(l);
+  }
+  if (o.br) {
+    const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), ng = ctx.createGain();
+    n.buffer = noiseBuf(ctx); n.loop = true; bp.type = 'bandpass'; bp.frequency.value = Math.min(9000, f * 2); bp.Q.value = 1.2; ng.gain.value = o.br;
+    n.connect(bp); bp.connect(ng); ng.connect(mix); os.push(n);
   }
   if (o.fm) {
     const md = ctx.createOscillator(), mg = ctx.createGain(); md.frequency.value = f * o.fm[0];
@@ -1084,6 +1343,17 @@ function drum(ctx, dest, k, t, v) {
     case 'nk': T('square', 130, 40, .1, .25, .14); break;
     case 'ns': N(.12, .26, []); break;
     case 'nh': N(.03, .12, [['highpass', 8000]]); break;
+    case 'ek': T('sine', 170, 40, .15, 1.1, .5); N(.02, .3, [['highpass', 2500]]); break;
+    case 'ss': T('triangle', 210, 170, .04, .25, .07); N(.1, .45, [['bandpass', 2000, .7]]); break;
+    case 'lk': T('sine', 110, 45, .12, .9, .35); break;
+    case 'ls': T('triangle', 180, 150, .05, .25, .08); N(.22, .4, [['bandpass', 1200, .6]]); break;
+    case 'lh': N(.04, .12, [['bandpass', 6000, .8]]); break;
+    case 'tp': T('sine', 95, 86, .5, .9, 1.4); T('triangle', 190, 175, .3, .2, .5); N(.1, .25, [['lowpass', 300]]); break;
+    case 'jd': T('sine', 90, 68, .3, .9, .5); N(.08, .35, [['bandpass', 1500, 1]]); break;
+    case 'jk': T('sine', 85, 64, .3, .8, .45); break;
+    case 'jt': N(.1, .55, [['bandpass', 2800, 1.2]]); T('square', 700, 500, .03, .1, .04); break;
+    case 'sn': N(.06, .5, [['bandpass', 2600, 2]]); N(.03, .3, [['bandpass', 1200, 1.5]]); break;
+    case 'tb': N(.15, .25, [['highpass', 7000]]); N(.08, .15, [['bandpass', 9000, 2]]); break;
   }
   return { g, os, end: t + 1.6 };
 }
@@ -1261,8 +1531,9 @@ document.addEventListener('keydown', e => {
 /* ---------- 무대 그리기: 파트별 줄 ---------- */
 const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
 const mix = (c, d, k) => [0, 1, 2].map(i => Math.round(c[i] + (d[i] - c[i]) * k));
-const DROW = { h: 0, o: 0, r: 0, c: 0, sh: 0, nh: 0, hp: 0, s: 1, cl: 1, bs: 1, rim: 1, cs: 1, ns: 1, t1: 1, t2: 2, k: 2, cb: 2, nk: 2 };
-const DLAB = { rock: ['심벌', '스네어', '킥'], acoustic: ['셰이커', '카혼 위', '카혼 아래'], jazz: ['라이드', '브러시', '킥'], citypop: ['하이햇', '클랩', '킥'], ballad: ['하이햇', '스네어', '킥'], chip: ['노이즈', '스네어', '킥'], strings: ['', '', ''] };
+const DROW = { h: 0, o: 0, r: 0, c: 0, sh: 0, nh: 0, hp: 0, s: 1, cl: 1, bs: 1, rim: 1, cs: 1, ns: 1, t1: 1, t2: 2, k: 2, cb: 2, nk: 2, lh: 0, tb: 0, ss: 1, ls: 1, jt: 1, ek: 2, lk: 2, tp: 2, jd: 2, jk: 2, sn: 1 };
+const DLAB = { rock: ['심벌', '스네어', '킥'], acoustic: ['셰이커', '카혼 위', '카혼 아래'], jazz: ['라이드', '브러시', '킥'], citypop: ['하이햇', '클랩', '킥'], ballad: ['하이햇', '스네어', '킥'], chip: ['노이즈', '스네어', '킥'], strings: ['', '', ''],
+  bossa: ['셰이커', '림', '킥'], lofi: ['하이햇', '스네어', '킥'], edm: ['햇 · 심벌', '클랩', '킥'], orchestra: ['심벌', '', '팀파니'], gugak: ['', '덕', '덩 · 쿵'], gospel: ['햇 · 탬버린', '스네어', '킥'], kpop: ['하이햇', '클랩 · 스냅', '킥'], musical: ['라이드 · 햇', '스네어', '킥'] };
 const cv = $('roll'), cx = cv.getContext('2d');
 let W = 0, H = 300, lastBar = -2, lastNote = -2;
 const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
